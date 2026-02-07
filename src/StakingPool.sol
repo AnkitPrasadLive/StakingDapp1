@@ -28,10 +28,7 @@ contract StakingPool is Ownable, ReentrancyGuard {
     event RewardsFunded(uint256 amount);
 
     // NOTE: if your OpenZeppelin Ownable requires an initial owner, forward msg.sender.
-    constructor(
-        IERC20 _stakingToken,
-        uint256 _roundDuration
-    ) Ownable(msg.sender) {
+    constructor(IERC20 _stakingToken, uint256 _roundDuration) Ownable(msg.sender) {
         stakingToken = _stakingToken;
         roundDuration = _roundDuration;
         currentRoundId = 1;
@@ -68,8 +65,7 @@ contract StakingPool is Ownable, ReentrancyGuard {
 
         uint256 stakingTime = block.timestamp - s.timestamp;
         uint256 rewardRate = 10; // 10% per round (example)
-        uint256 reward = (s.amount * rewardRate * stakingTime) /
-            (100 * roundDuration);
+        uint256 reward = (s.amount * rewardRate * stakingTime) / (100 * roundDuration);
         return reward;
     }
 
@@ -81,10 +77,7 @@ contract StakingPool is Ownable, ReentrancyGuard {
         uint256 reward = calculateReward(msg.sender);
         uint256 total = s.amount + reward;
 
-        require(
-            stakingToken.balanceOf(address(this)) >= total,
-            "Pool underfunded"
-        );
+        require(stakingToken.balanceOf(address(this)) >= total, "Pool underfunded");
 
         stakingToken.safeTransfer(msg.sender, total);
 
@@ -136,9 +129,7 @@ contract StakingPool is Ownable, ReentrancyGuard {
     }
 
     /// @notice Explicit getter to return the fixed-size top-3 array
-    function getRoundTopStakers(
-        uint256 roundId
-    ) external view returns (address[3] memory) {
+    function getRoundTopStakers(uint256 roundId) external view returns (address[3] memory) {
         return _roundTopStakers[roundId];
     }
 

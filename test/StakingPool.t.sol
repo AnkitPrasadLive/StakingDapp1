@@ -38,7 +38,7 @@ contract StakingPoolTest is Test {
         vm.prank(user);
         pool.stake(100 ether);
 
-        (uint256 amount, ) = pool.stakes(user);
+        (uint256 amount,) = pool.stakes(user);
         assertEq(amount, 100 ether, "stake amount stored incorrectly");
     }
 
@@ -57,11 +57,7 @@ contract StakingPoolTest is Test {
         pool.withdraw();
 
         uint256 afterBalance = token.balanceOf(user);
-        assertGt(
-            afterBalance,
-            beforeBalance,
-            "withdraw did not increase user balance (no reward paid)"
-        );
+        assertGt(afterBalance, beforeBalance, "withdraw did not increase user balance (no reward paid)");
     }
 
     function testOwnerCanEndRound() public {
